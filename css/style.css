@@ -450,3 +450,26 @@ button[aria-label="Show Spotify"] img {
   mix-blend-mode: normal !important;
   border-radius: 14px;
 }
+
+
+/* === v4.5: Fix faded steps, black-background JPEG icons, and step spacing === */
+div[class*="lg:opacity-35"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Remove black square background on JPEG icons in dark-green sections */
+section[class*="bg-[#29361a]"] img[src*=".jpeg"],
+section[class*="bg-[#1d2914]"] img[src*=".jpeg"],
+div[class*="bg-[#29361a]"] img[src*=".jpeg"],
+div[class*="bg-[#1d2914]"] img[src*=".jpeg"] {
+  mix-blend-mode: screen;
+}
+
+/* Remove black square background on JPEG icons in light/white cards */
+img[src*="traditional"],
+img[src*="self-publishing"],
+img[src*="hybrid"] {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+}

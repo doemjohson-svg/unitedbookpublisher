@@ -1119,3 +1119,83 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+
+// =========================================================================
+// 7f. Universal .cursor-grab Horizontal Card Carousels (with Dots & Drag)
+// =========================================================================
+(function initCursorGrabCarousels() {
+  const containers = document.querySelectorAll('.cursor-grab');
+  containers.forEach((container) => {
+    const track = container.querySelector('.flex[style*="translate3d"]');
+    if (!track || track.dataset.ubpCarouselInit) return;
+    track.dataset.ubpCarouselInit = '1';
+
+    const slides = Array.from(track.children);
+    if (slides.length <= 1) return;
+
+    const wrapper = container.parentElement;
+    const dotButtons = wrapper
+      ? Array.from(wrapper.querySelectorAll('button')).filter((btn) =>
+          btn.className.includes('rounded-full')
+        )
+      : [];
+
+    let current = 0;
+
+    function getStepPx() {
+      const first = slides[0];
+      const style = window.getComputedStyle(track);
+      const gap = parseFloat(style.gap || style.columnGap || '16') || 16;
+      return (first ? first.getBoundingClientRect().width : 300) + gap;
+    }
+
+    function update(idx) {
+      const maxIdx = Math.max(0, slides.length - 1);
+      current = ((idx % (maxIdx + 1)) + (maxIdx + 1)) % (maxIdx + 1);
+      const offset = current * getStepPx();
+      track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+      dotButtons.forEach((btn, i) => {
+        if (i === current) {
+          btn.style.backgroundColor = '#29361a';
+          btn.style.width = '24px';
+        } else {
+          btn.style.backgroundColor = '#d1d5db';
+          btn.style.width = '';
+        }
+      });
+    }
+
+    dotButtons.forEach((btn, i) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        update(i);
+      });
+    });
+
+    // Touch / pointer swipe support
+    let startX = 0;
+    let dragging = false;
+    container.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      dragging = true;
+    });
+    container.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 40) {
+        update(diff < 0 ? current + 1 : current - 1);
+      }
+    });
+    container.addEventListener('pointerleave', () => {
+      dragging = false;
+    });
+
+    // Auto-advance every 4.5s
+    setInterval(() => {
+      update(current + 1);
+    }, 4500);
+  });
+})();
