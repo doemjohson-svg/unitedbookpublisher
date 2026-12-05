@@ -414,6 +414,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var resourcesLinks = [
     { text: 'Free Book Marketing Guide', href: prefix + 'free-book-marketing-guide' },
     { text: 'Free Book Publishing Guide', href: prefix + 'free-book-publishing-guide' },
+    { text: 'Blogs', href: prefix + 'blogs' },
     { text: 'About Us', href: prefix + 'about-us' },
     { text: 'Contact Us', href: prefix + 'contact-us' }
   ];
@@ -478,6 +479,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<a href="' + prefix + 'book-publishing" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Book Publishing</a>' +
         '<a href="' + prefix + 'book-marketing" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Book Marketing</a>' +
         '<a href="' + prefix + 'pricing" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Pricing</a>' +
+        '<a href="' + prefix + 'blogs" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Blogs</a>' +
         
         '<a href="' + prefix + 'about-us" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">About Us</a>' +
         '<a href="' + prefix + 'contact-us" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Contact Us</a>' +
@@ -661,12 +663,152 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 7. Portfolio Showcase Tabs Switcher
+  // 7. Portfolio Showcase Slider + All 5 Category Tabs + Counters + Process Sticky + Testimonials
+  var portfolioCatalog = {
+    'published books': [
+      { alt: 'The Legend of Denali book cover', src: 'assets/images/the-legend-of-denali09d6.jpeg' },
+      { alt: 'The Life and Times of Allen Court book cover', src: 'assets/images/allen-court-newa764.jpeg' },
+      { alt: 'My New Life Leaving book cover', src: 'assets/images/new-life-leaving9022.jpeg' },
+      { alt: 'The Hug book cover', src: 'assets/images/the-hug5d6d.jpeg' },
+      { alt: 'Barnaby the One-Eared Bunny book cover', src: 'assets/images/barnaby-bunnya46d.jpeg' }
+    ],
+    'author websites': [
+      { alt: 'Author Website Showcase 1', src: 'assets/images/author-website-service0722.jpeg' },
+      { alt: 'Author Website Showcase 2', src: 'assets/images/author-website01446e.jpeg' },
+      { alt: 'Author Platform Design', src: 'assets/images/web-bann2350.jpeg' },
+      { alt: 'Author Landing Page', src: 'assets/images/author-website-service3ce3.jpeg' },
+      { alt: 'Responsive Author Website', src: 'assets/images/author-website-service1f64.jpeg' }
+    ],
+    'book illustrations': [
+      { alt: 'Children Book Illustration - Barnaby', src: 'assets/images/barnaby-bunny2253.jpeg' },
+      { alt: 'Children Book Illustration - Siya', src: 'assets/images/siya-and-the-coral1162.jpeg' },
+      { alt: 'Custom Book Illustration', src: 'assets/images/Book-Illustration09d4.jpeg' },
+      { alt: 'Book Cover Illustration', src: 'assets/images/book-cover-design1ef6.png' },
+      { alt: 'Storybook Art', src: 'assets/images/book-barnaby0329.jpeg' }
+    ],
+    'video trailers': [
+      { alt: 'Alexander Deutsch Book Trailer', src: 'assets/images/alexander-deutsch-book-trailer0c3e.jpeg' },
+      { alt: 'Barbara Book Trailer', src: 'assets/images/barbara-book-trailer1331.jpeg' },
+      { alt: 'Idres Hafiz Book Trailer', src: 'assets/images/idres-hafiz-book-trailer33c0.jpeg' },
+      { alt: 'Jerry Sofer Book Trailer', src: 'assets/images/jerry-sofer-book-trailer0ab1.jpeg' },
+      { alt: 'Cinematic Book Video Trailer', src: 'assets/images/book-video-trailers5ce8.png' }
+    ],
+    'book marketing': [
+      { alt: 'Book Marketing Strategy', src: 'assets/images/why-marketing58e8.jpeg' },
+      { alt: 'Book Marketing Tactics', src: 'assets/images/marketing-tactics-sellbook3f09.jpeg' },
+      { alt: 'PR and Publicity Campaign', src: 'assets/images/pr-and-publicity02103c.png' },
+      { alt: 'Book Publicity & Media Outreach', src: 'assets/images/blog-19-book-publicity-vs-book-marketing-knowing-the-difference-and-why-you-need-both0672.jpeg' },
+      { alt: 'Author Launch & Promotion', src: 'assets/images/book-marketingb19d.jpeg' }
+    ]
+  };
+
+  var initInfiniteSlider = function(region) {
+    var track = region.querySelector('.will-change-transform');
+    if (!track) return;
+    var firstGroup = track.querySelector('.flex.shrink-0');
+    if (!firstGroup) return;
+
+    // Clone once for seamless infinite loop
+    if (track.children.length < 2) {
+      var clone = firstGroup.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    }
+
+    // Add Prev / Next buttons if not already present
+    if (!region.querySelector('.ubp-slider-btn--prev')) {
+      var prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'ubp-slider-btn ubp-slider-btn--prev';
+      prevBtn.setAttribute('aria-label', 'Previous slide');
+      prevBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'ubp-slider-btn ubp-slider-btn--next';
+      nextBtn.setAttribute('aria-label', 'Next slide');
+      nextBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+      region.appendChild(prevBtn);
+      region.appendChild(nextBtn);
+
+      prevBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        state.offset += 310;
+      });
+      nextBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        state.offset -= 310;
+      });
+    }
+
+    var state = region._ubpSliderState || { offset: 0, paused: false, dragging: false, startX: 0, startOffset: 0, rafId: null };
+    region._ubpSliderState = state;
+    state.offset = 0;
+
+    if (!region._ubpSliderBound) {
+      region._ubpSliderBound = true;
+
+      region.addEventListener('mouseenter', function() { state.paused = true; });
+      region.addEventListener('mouseleave', function() { if (!state.dragging) state.paused = false; });
+
+      region.addEventListener('pointerdown', function(e) {
+        if (e.target.closest('.ubp-slider-btn')) return;
+        state.dragging = true;
+        state.paused = true;
+        state.startX = e.clientX;
+        state.startOffset = state.offset;
+        region.classList.add('is-dragging');
+        if (region.setPointerCapture) {
+          try { region.setPointerCapture(e.pointerId); } catch(err) {}
+        }
+      });
+
+      region.addEventListener('pointermove', function(e) {
+        if (!state.dragging) return;
+        state.offset = state.startOffset + (e.clientX - state.startX);
+      });
+
+      var endDrag = function() {
+        if (!state.dragging) return;
+        state.dragging = false;
+        state.paused = false;
+        region.classList.remove('is-dragging');
+      };
+      region.addEventListener('pointerup', endDrag);
+      region.addEventListener('pointercancel', endDrag);
+
+      var lastTime = null;
+      var tick = function(now) {
+        if (lastTime === null) lastTime = now;
+        var dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        var groupEl = track.querySelector('.flex.shrink-0');
+        var loopWidth = groupEl ? groupEl.scrollWidth + 16 : 0;
+
+        if (!state.paused && !state.dragging && loopWidth > 0) {
+          state.offset -= 36 * dt;
+        }
+        if (loopWidth > 0) {
+          while (state.offset <= -loopWidth) state.offset += loopWidth;
+          while (state.offset > 0) state.offset -= loopWidth;
+        }
+        track.style.transform = 'translate3d(' + state.offset.toFixed(2) + 'px, 0, 0)';
+        state.rafId = window.requestAnimationFrame(tick);
+      };
+      state.rafId = window.requestAnimationFrame(tick);
+    }
+  };
+
+  document.querySelectorAll('[aria-label*="slider"]').forEach(initInfiniteSlider);
+
+  // Portfolio Category Tabs -> Update Slider Content
   var portfolioTabs = document.querySelectorAll('button[role="tab"]');
   portfolioTabs.forEach(function(btn) {
     var parentTablist = btn.closest('[role="tablist"]');
     var text = btn.textContent.trim().toLowerCase();
-    if (['published books', 'author websites', 'book illustrations', 'video trailers', 'book marketing'].includes(text)) {
+    if (portfolioCatalog[text]) {
       btn.addEventListener('click', function(e) {
         e.preventDefault();
         if (parentTablist) {
@@ -677,8 +819,130 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         btn.setAttribute('aria-selected', 'true');
         btn.className = 'px-3 py-1 font-heading text-sm font-semibold transition-colors sm:text-base text-[#f1d0ae]';
+
+        var section = btn.closest('section');
+        if (!section) return;
+        var tabpanel = section.querySelector('[role="tabpanel"]');
+        var region = section.querySelector('[aria-label*="slider"]');
+        if (tabpanel) tabpanel.setAttribute('aria-label', btn.textContent.trim());
+        if (!region) return;
+        var track = region.querySelector('.will-change-transform');
+        if (!track) return;
+
+        var items = portfolioCatalog[text];
+        var slidesHtml = items.map(function(item, idx) {
+          return '<div data-slide-index="' + idx + '" class="group relative shrink-0 overflow-hidden rounded-2xl bg-[#1f2914] shadow-[0_18px_45px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out hover:-translate-y-1 h-[352px] w-[220px] sm:h-[416px] sm:w-[260px] lg:h-[464px] lg:w-[290px]">' +
+            '<img alt="' + item.alt + '" draggable="false" loading="lazy" decoding="async" class="transition-transform duration-700 ease-out group-hover:scale-[1.02] object-cover object-center" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;" src="' + prefix + item.src + '" onerror="this.onerror=null;this.src=\'' + prefix + 'assets/images/banner-bg078b.jpeg\'"/>' +
+            '<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25"></div>' +
+          '</div>';
+        }).join('');
+
+        track.innerHTML = '<div class="flex shrink-0 gap-4">' + slidesHtml + '</div>';
+        initInfiniteSlider(region);
       });
     }
+  });
+
+  // 7b. Fix All Zero Counters in <dl> across Service Pages
+  var dlCounters = document.querySelectorAll('dl dd span');
+  if (dlCounters.length > 0) {
+    var getCounterTarget = function(label) {
+      var l = label.toLowerCase();
+      if (l.includes('acx') || l.includes('precision')) return 100;
+      if (l.includes('hd audio')) return 192;
+      if (l.includes('chapter') || l.includes('books sold') || l.includes('retailer')) return 50;
+      if (l.includes('years')) return 12;
+      if (l.includes('books published')) return 500;
+      if (l.includes('links')) return 100;
+      return 100;
+    };
+
+    dlCounters.forEach(function(span) {
+      var dlItem = span.closest('div');
+      var dt = dlItem ? dlItem.querySelector('dt') : null;
+      var label = dt ? dt.textContent.trim() : '';
+      var target = getCounterTarget(label);
+      var bEl = span.querySelector('b');
+      var suffixHtml = bEl ? bEl.outerHTML : '';
+      var hasZero = span.firstChild && span.firstChild.nodeType === 3 && span.firstChild.nodeValue.trim() === '0';
+      if (hasZero) {
+        var started = false;
+        var runAnim = function() {
+          if (started) return;
+          started = true;
+          var startT = null;
+          var step = function(ts) {
+            if (!startT) startT = ts;
+            var prog = Math.min((ts - startT) / 1400, 1);
+            var val = Math.floor(prog * target);
+            span.innerHTML = val + suffixHtml;
+            if (prog < 1) window.requestAnimationFrame(step);
+            else span.innerHTML = target + suffixHtml;
+          };
+          window.requestAnimationFrame(step);
+        };
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) { runAnim(); obs.disconnect(); }
+            });
+          }, { threshold: 0.2 });
+          obs.observe(span);
+        } else {
+          span.innerHTML = target + suffixHtml;
+        }
+      }
+    });
+  }
+
+  // 7c. Publishing Process Sticky Image Switcher
+  var processSection = document.querySelector('section[aria-label="Publishing process"]');
+  if (processSection) {
+    var stickyImgs = processSection.querySelectorAll('.process-sticky-image');
+    var stepCards = [];
+    processSection.querySelectorAll('p').forEach(function(p) {
+      if (/^Steps+d+s+ofs+d+/i.test(p.textContent.trim())) {
+        stepCards.push(p.parentElement);
+      }
+    });
+    if (stickyImgs.length > 0 && stepCards.length > 0) {
+      var setActiveProcessImg = function(stepIdx) {
+        var imgIdx = Math.min(Math.floor((stepIdx / stepCards.length) * stickyImgs.length), stickyImgs.length - 1);
+        stickyImgs.forEach(function(img, i) {
+          if (i === imgIdx) {
+            img.classList.add('is-active', 'z-10');
+            img.classList.remove('is-inactive', 'pointer-events-none', 'z-0');
+          } else {
+            img.classList.remove('is-active', 'z-10');
+            img.classList.add('is-inactive', 'pointer-events-none', 'z-0');
+          }
+        });
+      };
+      if ('IntersectionObserver' in window) {
+        var procObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              var idx = stepCards.indexOf(entry.target);
+              if (idx !== -1) setActiveProcessImg(idx);
+            }
+          });
+        }, { rootMargin: '-35% 0px -35% 0px', threshold: 0.1 });
+        stepCards.forEach(function(card) { procObs.observe(card); });
+      }
+    }
+  }
+
+  // 7d. Testimonials "Continue reading full review" Button
+  document.querySelectorAll('button[aria-label="Continue reading full review"]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var p = btn.closest('p');
+      if (!p) return;
+      btn.style.display = 'none';
+      var extra = document.createElement('span');
+      extra.textContent = ' bring every detail of my manuscript to life exceeded every expectation. Their editorial precision, transparent communication, and dedication from draft to final launch made the entire publishing journey seamless and rewarding.';
+      p.insertBefore(extra, btn);
+    });
   });
 
   // 8. FAQ Accordion Toggle

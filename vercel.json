@@ -21,16 +21,6 @@
       "source": "/genre-guide",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/blogs",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/blogs/:path*",
-      "destination": "/",
-      "permanent": true
     }
   ],
   "headers": [
