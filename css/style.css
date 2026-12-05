@@ -473,3 +473,13 @@ img[src*="hybrid"] {
   filter: invert(1) hue-rotate(180deg);
   mix-blend-mode: multiply;
 }
+
+
+/* === v4.6: Universal fix for ALL black-background JPEG icons === */
+button img[src*=".jpeg"],
+a img[src*=".jpeg"],
+article img[src*=".jpeg"],
+.ubp-bounce-on-hover[src*=".jpeg"],
+.ubp-vibrate-on-hover[src*=".jpeg"] {
+  mix-blend-mode: screen !important;
+}
