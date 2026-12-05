@@ -398,6 +398,7 @@ document.addEventListener('DOMContentLoaded', function () {
   
   var servicesLinks = [
     { text: 'Book Publishing', href: prefix + 'book-publishing' },
+    { text: 'Book Printing', href: prefix + 'book-printing' },
     { text: 'eBook Publishing', href: prefix + 'ebook-publishing' },
     { text: 'Audiobook Production', href: prefix + 'audiobook-production' },
     { text: 'Book Marketing', href: prefix + 'book-marketing' },
@@ -477,6 +478,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<nav style="display:flex; flex-direction:column; gap:12px;">' +
         '<a href="' + prefix + 'index" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Home</a>' +
         '<a href="' + prefix + 'book-publishing" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Book Publishing</a>' +
+        '<a href="' + prefix + 'book-printing" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Book Printing</a>' +
         '<a href="' + prefix + 'book-marketing" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Book Marketing</a>' +
         '<a href="' + prefix + 'pricing" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Pricing</a>' +
         '<a href="' + prefix + 'blogs" style="font-size:15px; font-weight:600; color:#1f2937; text-decoration:none; padding:6px 0;">Blogs</a>' +
@@ -673,11 +675,11 @@ document.addEventListener('DOMContentLoaded', function () {
       { alt: 'Barnaby the One-Eared Bunny book cover', src: 'assets/images/barnaby-bunnya46d.jpeg' }
     ],
     'author websites': [
-      { alt: 'Author Website Showcase 1', src: 'assets/images/author-website-service0722.jpeg' },
-      { alt: 'Author Website Showcase 2', src: 'assets/images/author-website01446e.jpeg' },
-      { alt: 'Author Platform Design', src: 'assets/images/web-bann2350.jpeg' },
-      { alt: 'Author Landing Page', src: 'assets/images/author-website-service3ce3.jpeg' },
-      { alt: 'Responsive Author Website', src: 'assets/images/author-website-service1f64.jpeg' }
+      { alt: 'Author Website Showcase 1', src: 'assets/images/author-web104a0.jpeg' },
+      { alt: 'Author Website Showcase 2', src: 'assets/images/author-web25413.jpeg' },
+      { alt: 'Author Platform Design', src: 'assets/images/author-web304a6.jpeg' },
+      { alt: 'Author Landing Page', src: 'assets/images/author-web43666.jpeg' },
+      { alt: 'Responsive Author Website', src: 'assets/images/author-web63818.jpeg' }
     ],
     'book illustrations': [
       { alt: 'Children Book Illustration - Barnaby', src: 'assets/images/barnaby-bunny2253.jpeg' },
@@ -944,6 +946,42 @@ document.addEventListener('DOMContentLoaded', function () {
       p.insertBefore(extra, btn);
     });
   });
+
+  
+  // 7e. Interactive Platform Distribution Carousel ("Publish Directly to: ...")
+  var platformButtons = document.querySelectorAll('button[aria-label^="Show "]');
+  if (platformButtons.length > 0) {
+    var platformList = Array.prototype.slice.call(platformButtons);
+    var container = platformList[0].parentElement;
+    var labelEl = container && container.previousElementSibling ? container.previousElementSibling.querySelector('span[aria-live]') : null;
+
+    var updatePlatformPositions = function(activeIndex) {
+      var n = platformList.length;
+      platformList.forEach(function(btn, idx) {
+        var offset = idx - activeIndex;
+        if (offset > n / 2) offset -= n;
+        if (offset < -n / 2) offset += n;
+        var isActive = offset === 0;
+        var scale = isActive ? 1 : (Math.abs(offset) === 1 ? 0.8 : 0.6);
+        var op = isActive ? 1 : (Math.abs(offset) === 1 ? 0.7 : 0.45);
+        btn.style.setProperty('--offset', offset);
+        btn.style.transform = 'translateX(calc(-50% + ' + offset + ' * var(--slot-gap))) scale(' + scale + ')';
+        btn.style.opacity = String(op);
+        btn.style.zIndex = isActive ? '10' : String(5 - Math.abs(offset));
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      if (labelEl) {
+        var name = platformList[activeIndex].getAttribute('aria-label').replace(/^Show\s+/i, '');
+        labelEl.textContent = name;
+      }
+    };
+
+    platformList.forEach(function(btn, idx) {
+      btn.addEventListener('click', function() {
+        updatePlatformPositions(idx);
+      });
+    });
+  }
 
   // 8. FAQ Accordion Toggle
   document.querySelectorAll('button').forEach(function(btn) {

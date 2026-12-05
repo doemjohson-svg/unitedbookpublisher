@@ -407,3 +407,46 @@ section[data-feather-section="testimonials"] [data-parallax-card="true"] > artic
   flex-direction: column;
   justify-content: space-between;
 }
+
+
+/* ========================================================
+   v4.4: Force Reveal, Clean Spacing & Platform Logos Fix
+   ======================================================== */
+
+/* Never leave scroll-reveal blocks invisible or shifted */
+[class*="motion-safe:"] {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: 0 0 !important;
+  scale: 1 !important;
+}
+
+/* Balanced section vertical spacing (prevent huge white gaps) */
+section.lg\:py-\[100px\] {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+@media (max-width: 768px) {
+  section.py-16, section.py-14 {
+    padding-top: 2.75rem !important;
+    padding-bottom: 2.75rem !important;
+  }
+}
+
+/* Publishing Process section: prevent sticky image from overlapping text */
+section[aria-label="Publishing process"] .sticky {
+  position: relative !important;
+  top: auto !important;
+  padding-top: 1.5rem !important;
+}
+
+/* Platform distribution logos (Audible, Spotify, Apple Books, Libro.fm) */
+button[aria-label^="Show "] img {
+  object-fit: contain !important;
+  border-radius: 12px;
+  background: transparent !important;
+}
+button[aria-label="Show Spotify"] img {
+  mix-blend-mode: normal !important;
+  border-radius: 14px;
+}
