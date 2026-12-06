@@ -513,7 +513,8 @@ a[class*="border-white/40"][class*="rounded-xl"] {
 
 
 /* === v4.9: Ensure slide-out quote drawer is never cut off at top === */
-div[class*="fixed"][class*="right-0"]:has(input[name="fullName"]) {
+aside[aria-label="Get started form"],
+aside#_R_6adb_ {
   top: 72px !important;
   transform: none !important;
   max-height: calc(100vh - 96px) !important;
