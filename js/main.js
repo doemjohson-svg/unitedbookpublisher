@@ -538,6 +538,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (drawer) {
       drawer.classList.remove('invisible', 'translate-x-full');
       drawer.classList.add('visible', 'translate-x-0', 'ubp-drawer-open');
+      drawer.style.top = '72px';
+      drawer.style.transform = 'none';
+      drawer.style.maxHeight = 'calc(100vh - 96px)';
+      drawer.style.overflowY = 'auto';
       drawer.setAttribute('aria-hidden', 'false');
       backdrop.classList.add('show');
       document.body.style.overflow = 'hidden';
