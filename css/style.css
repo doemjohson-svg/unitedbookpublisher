@@ -476,12 +476,11 @@ img[src*="hybrid"] {
 
 
 /* === v4.6: Universal fix for ALL black-background JPEG icons === */
-button img[src*=".jpeg"],
-a img[src*=".jpeg"],
-article img[width="70"][src*=".jpeg"],
-article img[width="64"][src*=".jpeg"],
-article img[width="56"][src*=".jpeg"],
-article img[width="48"][src*=".jpeg"],
+img[width="18"][src*=".jpeg"],
+img[width="48"][src*=".jpeg"],
+img[width="56"][src*=".jpeg"],
+img[width="64"][src*=".jpeg"],
+img[width="70"][src*=".jpeg"],
 .ubp-bounce-on-hover[src*=".jpeg"],
 .ubp-vibrate-on-hover[src*=".jpeg"] {
   mix-blend-mode: screen !important;
