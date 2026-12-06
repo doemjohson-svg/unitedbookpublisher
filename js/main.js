@@ -538,11 +538,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (drawer) {
       drawer.classList.remove('invisible', 'translate-x-full');
       drawer.classList.add('visible', 'translate-x-0', 'ubp-drawer-open');
-      drawer.style.zIndex = '9999';
-      drawer.style.top = '80px';
-      drawer.style.transform = 'none';
-      drawer.style.maxHeight = 'calc(100vh - 100px)';
-      drawer.style.overflowY = 'auto';
+      drawer.style.setProperty('z-index', '9999', 'important');
+      drawer.style.setProperty('top', '80px', 'important');
+      drawer.style.setProperty('right', '0px', 'important');
+      drawer.style.setProperty('transform', 'none', 'important');
+      drawer.style.setProperty('max-height', 'calc(100vh - 100px)', 'important');
+      drawer.style.setProperty('overflow-y', 'auto', 'important');
       drawer.setAttribute('aria-hidden', 'false');
       backdrop.classList.add('show');
       document.body.style.overflow = 'hidden';
