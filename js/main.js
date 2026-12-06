@@ -534,38 +534,50 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   var openDrawer = function(pkgName) {
-    var drawer = getDrawer();
-    if (drawer) {
-      drawer.classList.remove('invisible', 'translate-x-full');
-      drawer.classList.add('visible', 'translate-x-0', 'ubp-drawer-open');
-      drawer.style.setProperty('z-index', '9999', 'important');
-      drawer.style.setProperty('top', '80px', 'important');
-      drawer.style.setProperty('right', '0px', 'important');
-      drawer.style.setProperty('transform', 'none', 'important');
-      drawer.style.setProperty('max-height', 'calc(100vh - 100px)', 'important');
-      drawer.style.setProperty('overflow-y', 'auto', 'important');
-      drawer.setAttribute('aria-hidden', 'false');
-      backdrop.classList.add('show');
-      document.body.style.overflow = 'hidden';
+    var modal = document.getElementById('ubp-clean-quote-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'ubp-clean-quote-modal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);';
+      modal.innerHTML =
+        '<div style="position:relative;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#ffffff;border-radius:14px;padding:28px 24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.35);">' +
+          '<button type="button" id="ubp-clean-modal-close" aria-label="Close" style="position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9999px;border:1px solid #e5e7eb;background:#f9fafb;color:#111827;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>' +
+          '<h2 style="margin:0 0 16px 0;padding-right:32px;font-size:24px;font-weight:700;line-height:1.25;color:#b46c29;">Sign Up Now &amp;<br><span style="color:#29361a;">Let\'s Get Started</span></h2>' +
+          '<form id="ubp-clean-modal-form" style="display:flex;flex-direction:column;gap:12px;">' +
+            '<input type="text" name="fullName" placeholder="Enter your name *" required style="width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;color:#29361a;outline:none;box-sizing:border-box;">' +
+            '<input type="email" name="email" placeholder="Enter email here *" required style="width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;color:#29361a;outline:none;box-sizing:border-box;">' +
+            '<input type="tel" name="phone" placeholder="(999) 999 9999 *" required style="width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;color:#29361a;outline:none;box-sizing:border-box;">' +
+            '<textarea name="message" rows="3" placeholder="Talk about your project" style="width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;color:#29361a;outline:none;resize:vertical;box-sizing:border-box;"></textarea>' +
+            '<button type="submit" style="width:100%;padding:13px 18px;border:none;border-radius:8px;background:#b46c29;color:#ffffff;font-size:15px;font-weight:700;cursor:pointer;">Submit</button>' +
+          '</form>' +
+        '</div>';
+      document.body.appendChild(modal);
 
-      if (pkgName) {
-        var msgArea = drawer.querySelector('textarea[name="message"]');
-        if (msgArea) {
-          msgArea.value = 'Hello, I would like to inquire about the ' + pkgName + ' package.';
-        }
-      }
-      var firstInput = drawer.querySelector('input[name="fullName"]');
-      if (firstInput) {
-        setTimeout(function() { firstInput.focus(); }, 150);
-      }
-    } else {
-      var contactForm = document.querySelector('form');
-      if (contactForm && window.location.pathname.includes('contact-us')) {
-        contactForm.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.location.href = prefix + (window.location.protocol === 'file:' ? 'contact-us.html' : 'contact-us');
-      }
+      var closeCleanModal = function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      };
+      modal.querySelector('#ubp-clean-modal-close').addEventListener('click', closeCleanModal);
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeCleanModal();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.style.display === 'flex') closeCleanModal();
+      });
+      modal.querySelector('#ubp-clean-modal-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        window.location.href = prefix + (window.location.protocol === 'file:' ? 'thank-you.html' : 'thank-you');
+      });
     }
+
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    if (pkgName) {
+      var msgArea = modal.querySelector('textarea[name="message"]');
+      if (msgArea) msgArea.value = 'Hello, I would like to inquire about the ' + pkgName + ' package.';
+    }
+    var firstInput = modal.querySelector('input[name="fullName"]');
+    if (firstInput) setTimeout(function() { firstInput.focus(); }, 100);
   };
 
   var closeDrawer = function() {
