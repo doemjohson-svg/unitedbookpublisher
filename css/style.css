@@ -485,3 +485,28 @@ img[width="70"][src*=".jpeg"],
 .ubp-vibrate-on-hover[src*=".jpeg"] {
   mix-blend-mode: screen !important;
 }
+
+
+/* === v4.8: Consistent CTA button sizing & mobile responsiveness === */
+.ubp-cta-button,
+a[class*="bg-[#ba7528]"][class*="rounded-xl"],
+a[class*="border-white/40"][class*="rounded-xl"] {
+  padding: 0.75rem 1.5rem !important;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .ubp-cta-button {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem 1.25rem !important;
+    font-size: 0.875rem !important;
+  }
+  img, video, iframe {
+    max-width: 100%;
+  }
+}
