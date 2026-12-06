@@ -510,3 +510,12 @@ a[class*="border-white/40"][class*="rounded-xl"] {
     max-width: 100%;
   }
 }
+
+
+/* === v4.9: Ensure slide-out quote drawer is never cut off at top === */
+div[class*="fixed"][class*="right-0"][class*="z-50"] {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+}
